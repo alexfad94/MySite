@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ case.title }} - MySite{% endblock %}
+
+{% block chat_widget_title %}{% if case.chat %}{{ case.chat.title }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block chat_widget_subtitle %}{% if case.chat %}{{ case.chat.subtitle }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block chat_widget_greeting %}{% if case.chat %}{{ case.chat.greeting }}{% else %}{{ super() }}{% endif %}{% endblock %}
+
+{% block content %}
+<section class="py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Главная</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url_for('cases') }}">Кейсы</a></li>
+                        <li class="breadcrumb-item active">{{ case.title }}</li>
+                    </ol>
+                </nav>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-{{ 'chat-dots' if case.id == 'telegram_bot' else 'cart' if case.id == 'online_store' else 'gear' if case.id == 'crm_automation' else 'globe' if case.id == 'corporate_site' else 'mortarboard' if case.id == 'curat_ai' else 'robot' }} display-1 text-primary"></i>
+                        </div>
+                        <h1 class="card-title text-center mb-4">{{ case.title }}</h1>
+                        <div class="case-description">
+                            {{ case.description|safe }}
+                        </div>
+                    </div>
+                </div>
+
+                {% if case.metrics %}
+                <div class="case-metrics mb-4">
+                    <h2 class="h5 case-section-title">{{ case.presentation.metrics_title if case.presentation else 'Измеримый эффект' }}</h2>
+                    <div class="row g-3">
+                        {% for metric in case.metrics %}
+                        <div class="col-sm-6">
+                            <div class="case-metric-card h-100">
+                                <div class="case-metric-value">{{ metric.value }}</div>
+                                <div class="case-metric-label">{{ metric.label }}</div>
+                                {% if metric.hint %}
+                                <div class="case-metric-hint">{{ metric.hint }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if case.scenarios %}
+                <div class="case-scenarios mb-4">
+                    <h2 class="h5 case-section-title">{{ case.presentation.scenarios_title if case.presentation else 'Примеры диалогов' }}</h2>
+                    <p class="case-section-lead">{{ case.presentation.scenarios_lead if case.presentation else 'Нажмите «Попробовать в чате» — вопрос отправится в виджет справа внизу.' }}</p>
+                    <div class="case-scenario-list">
+                        {% for scenario in case.scenarios %}
+                        <div class="case-scenario-card">
+                            <div class="case-scenario-header">
+                                <span class="case-scenario-title">{{ scenario.title }}</span>
+                                {% if scenario.tag %}
+                                <span class="case-scenario-tag">{{ scenario.tag }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="case-scenario-dialog">
+                                <div class="case-scenario-line user">
+                                    <span class="case-scenario-role">{{ case.presentation.user_role if case.presentation else 'Клиент' }}</span>
+                                    <p>{{ scenario.user }}</p>
+                                </div>
+                                <div class="case-scenario-line bot">
+                                    <span class="case-scenario-role">{{ case.presentation.bot_role if case.presentation else 'Ассистент' }}</span>
+                                    <p>{{ scenario.bot }}</p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary case-scenario-try" data-chat-prompt="{{ scenario.user }}">
+                                <i class="bi bi-chat-dots"></i> Попробовать в чате
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="text-center mb-5">
+                    {% if case.demo %}
+                    <a href="{{ case.demo.url }}" target="_blank" rel="noopener" class="btn btn-success btn-lg me-3">
+                        <i class="bi bi-play-circle"></i> Открыть демо интерфейс
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="bi bi-envelope"></i> Обсудить проект
+                    </a>
+                    <a href="{{ url_for('cases') }}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-arrow-left"></i> Все кейсы
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

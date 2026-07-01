@@ -1,0 +1,51 @@
+{
+  "course": "Основы Python",
+  "term": "2026-1",
+  "events": [
+    {
+      "id": "evt-001",
+      "title": "Лекция: Введение в Python",
+      "module": 1,
+      "type": "lecture",
+      "date": "2026-02-10",
+      "time": "18:00",
+      "duration_minutes": 90
+    },
+    {
+      "id": "evt-002",
+      "title": "Практикум: Переменные и типы",
+      "module": 1,
+      "type": "workshop",
+      "date": "2026-02-12",
+      "time": "18:00",
+      "duration_minutes": 120
+    },
+    {
+      "id": "evt-003",
+      "title": "Лекция: Функции и модули",
+      "module": 2,
+      "type": "lecture",
+      "date": "2026-02-17",
+      "time": "18:00",
+      "duration_minutes": 90
+    },
+    {
+      "id": "evt-004",
+      "title": "Лекция: ООП",
+      "module": 3,
+      "type": "lecture",
+      "date": "2026-02-24",
+      "time": "18:00",
+      "duration_minutes": 90
+    },
+    {
+      "id": "evt-005",
+      "title": "Консультация перед экзаменом",
+      "module": 3,
+      "type": "consultation",
+      "date": "2026-03-03",
+      "time": "17:00",
+      "duration_minutes": 60
+    }
+  ]
+}
